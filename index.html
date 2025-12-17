@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alya Zhafira | Lia 💜</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="floating-hearts" id="heartsContainer"></div>
+    <div class="cat" onclick="meow()">🐱</div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Alya Zhafira 💜</h1>
+            <p>Call me Lia~ 🌸</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-music"></i>
+                Playlist Favorit - Chase Atlantic 🎵
+            </h2>
+            <div class="playlist-grid">
+                <div class="playlist-item" onclick="playMusic('Swim')">
+                    <i class="fas fa-play-circle"></i>
+                    <h3>Swim</h3>
+                </div>
+                <div class="playlist-item" onclick="playMusic('Into It')">
+                    <i class="fas fa-play-circle"></i>
+                    <h3>Into It</h3>
+                </div>
+                <div class="playlist-item" onclick="playMusic('Slow Down')">
+                    <i class="fas fa-play-circle"></i>
+                    <h3>Slow Down</h3>
+                </div>
+                <div class="playlist-item" onclick="playMusic('Friends')">
+                    <i class="fas fa-play-circle"></i>
+                    <h3>Friends</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-heart"></i>
+                Hobi-hobiku 🌈
+            </h2>
+            <div class="hobbies-grid">
+                <div class="hobby-item">
+                    <i class="fas fa-pen-fancy"></i>
+                    <p>Menulis</p>
+                </div>
+                <div class="hobby-item">
+                    <i class="fas fa-book"></i>
+                    <p>Membaca</p>
+                </div>
+                <div class="hobby-item">
+                    <i class="fas fa-tv"></i>
+                    <p>Nonton K-Drama</p>
+                </div>
+                <div class="hobby-item">
+                    <i class="fas fa-utensils"></i>
+                    <p>Memasak</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-star"></i>
+                Hal-hal yang Aku Suka 💕
+            </h2>
+            <div class="favorites-list">
+                <ol>
+                    <li>🌙 Suasana malam yang tenang dengan secangkir coklat hangat</li>
+                    <li>📖 Buku-buku fiksi yang bisa membawaku ke dunia lain</li>
+                    <li>🎵 Musik indie dan R&B yang menenangkan jiwa</li>
+                    <li>🌸 Warna ungu dan segala hal yang aesthetic</li>
+                    <li>💖 Buyut - my favorit 💜hehe</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">
+                <i class="fas fa-envelope"></i>
+                Hubungi Aku 💌
+            </h2>
+            <div class="my-email">
+                <p>✉️ Email ku: <a href="mailto:alyaz8056@email.com">alyaz8056@email.com</a></p>
+            </div>
+            <div class="contact-form">
+                <form onsubmit="sendMessage(event)">
+                    <div class="form-group">
+                        <label for="senderEmail">📧 Email Kamu</label>
+                        <input type="email" id="senderEmail" required placeholder="contoh@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNumber">📱 Nomor Telepon</label>
+                        <input type="tel" id="phoneNumber" required placeholder="08xxxxxxxxxx">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">💬 Pesan</label>
+                        <textarea id="message" required placeholder="Tulis pesanmu di sini..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Kirim Pesan
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💜';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            document.getElementById('heartsContainer').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        setInterval(createHeart, 800);
+
+        function playMusic(songTitle) {
+            alert('🎵 Yeay! Memutar: ' + songTitle + ' by Chase Atlantic\n\nNikmati musiknya, Lia! 💜✨');
+        }
+
+        function sendMessage(event) {
+            event.preventDefault();
+            const email = document.getElementById('senderEmail').value;
+            const phone = document.getElementById('phoneNumber').value;
+            const message = document.getElementById('message').value;
+            
+            alert('✨ Yaaay! Terima kasih sudah menghubungi!\n\n📧 Email: ' + email + '\n📱 No. Telp: ' + phone + '\n\nPesanmu sudah diterima, Lia akan segera membalas! 💜🌸');
+            
+            event.target.reset();
+        }
+
+        function meow() {
+            alert('🐱 Meow meow~ Kucing lucu menyapa Lia! 💕');
+        }
+    </script>
+</body>
